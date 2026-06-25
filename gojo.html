@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gojo Satoru | Portfólio do Mais Forte</title>
+    <style>
+        :root {
+            --roxo-escuro: #2d1045;
+            --roxo: #8b3a9e;
+            --roxo-claro: #c77dff;
+            --azul-mugen: #4cc9f0;
+            --branco: #f8f9fa;
+            --preto: #0a0a0a;
+            --cinza-escuro: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--preto);
+            color: var(--branco);
+            font-family: 'Segoe UI', 'Poppins', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Canvas de fundo - O Vazio Infinito */
+        #infinityCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 10, 0.7);
+            border-bottom: 1px solid rgba(199, 125, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--roxo-claro), var(--azul-mugen));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(199, 125, 255, 0.5);
+        }
+
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--roxo-claro);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--roxo-claro);
+        }
+
+        nav a:hover {
+            color: var(--roxo-claro);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Seção Hero com o Olho de Gojo */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .gojo-eye {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, #ffffff, #c77dff 30%, #4a0e78 80%);
+            box-shadow: 0 0 80px 20px rgba(139, 58, 158, 0.8), 0 0 150px 40px rgba(76, 201, 240, 0.4), inset 0 0 60px rgba(255, 255, 255, 0.6);
+            animation: eyePulse 3s infinite ease-in-out;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .gojo-eye::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.9);
+            animation: pupilGlow 2s infinite alternate;
+        }
+
+        .gojo-eye::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            top: 0;
+            left: 0;
+            animation: ringSpin 8s linear infinite;
+        }
+
+        @keyframes eyePulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes pupilGlow {
+            0% {
+                box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.9);
+            }
+            100% {
+                box-shadow: 0 0 60px 25px rgba(199, 125, 255, 1);
+            }
+        }
+
+        @keyframes ringSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(180deg, #fff 0%, #c77dff 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--azul-mugen);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hollow-purple {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #c77dff, #4a0e78);
+            filter: blur(15px);
+            opacity: 0.7;
+            animation: floatPurple 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .hollow-purple:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+        .hollow-purple:nth-child(2) {
+            bottom: 25%;
+            right: 12%;
+            animation-delay: 2s;
+        }
+        .hollow-purple:nth-child(3) {
+            top: 60%;
+            left: 75%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatPurple {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-40px) scale(1.3);
+                opacity: 0.9;
+            }
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 8%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--roxo-claro);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--roxo);
+        }
+
+        /* Sobre */
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ddd;
+            background: rgba(26, 26, 46, 0.7);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(199, 125, 255, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Habilidades - Gráfico de barras animado */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .skill-name {
+            color: var(--roxo-claro);
+            text-shadow: 0 0 8px rgba(199, 125, 255, 0.5);
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(199, 125, 255, 0.2);
+        }
+
+        .skill-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 11px;
+            background: linear-gradient(90deg, #4a0e78, #c77dff, #4cc9f0);
+            background-size: 200% 100%;
+            transition: width 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            box-shadow: 0 0 20px rgba(139, 58, 158, 0.7);
+            animation: shimmer 3s infinite linear;
+            background-position: 0 0;
+        }
+
+        .skill-fill.animated {
+            /* width definida inline via JS */;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Projetos - Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(199, 125, 255, 0.25);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--roxo-claro), var(--azul-mugen));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 58, 158, 0.5);
+        }
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #4a0e78, #1a1a2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--roxo-claro);
+        }
+
+        .project-info p {
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(199, 125, 255, 0.2);
+            color: var(--roxo-claro);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(199, 125, 255, 0.4);
+        }
+
+        /* Contato */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--roxo-claro);
+            border-radius: 30px;
+            color: var(--roxo-claro);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-btn:hover {
+            background: var(--roxo-claro);
+            color: var(--preto);
+            box-shadow: 0 0 30px rgba(199, 125, 255, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .gojo-eye {
+                width: 150px;
+                height: 150px;
+            }
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas do Infinito (partículas) -->
+    <canvas id="infinityCanvas"></canvas>
+
+    <!-- Esferas do Vazio Roxo flutuantes -->
+    <div class="hollow-purple"></div>
+    <div class="hollow-purple"></div>
+    <div class="hollow-purple"></div>
+
+    <header>
+        <div class="logo">五条悟</div>
+        <nav>
+            <a href="#about">Sobre</a>
+            <a href="#skills">Técnicas</a>
+            <a href="#projects">Projetos</a>
+            <a href="#contact">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Hero com o Olho de Gojo -->
+    <section class="hero">
+        <div class="gojo-eye" aria-label="Olho de Gojo Satoru - Seis Olhos"></div>
+        <h1>Satoru Gojo</h1>
+        <p class="subtitle">O Mais Forte · 無限</p>
+    </section>
+
+    <!-- Sobre -->
+    <section id="about">
+        <h2 class="section-title">Sobre Mim</h2>
+        <div class="about-content">
+            <p>
+                Sou um desenvolvedor apaixonado por tecnologia, design e soluções criativas.
+                Como o portador dos Seis Olhos e da técnica do Infinito, trago uma visão única
+                para cada projeto — focada na excelência e na expansão dos limites do possível.
+                Combinando lógica impecável com estética refinada, transformo ideias em experiências digitais impactantes.
+            </p>
+        </div>
+    </section>
+
+    <!-- Habilidades (Gráfico animado) -->
+    <section id="skills">
+        <h2 class="section-title">⚡ Técnicas Amaldiçoadas (Habilidades)</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span class="skill-name">Mugen (Infinito) — Front-end</span>
+                    <span>95%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="95"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span class="skill-name">Seis Olhos — UI/UX Design</span>
+                    <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="90"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span class="skill-name">Vazio Roxo (Hollow Purple) — Back-end</span>
+                    <span>80%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="80"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span class="skill-name">Azul (Atração) — Banco de Dados</span>
+                    <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="85"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-info">
+                    <span class="skill-name">Vermelho (Repulsão) — DevOps</span>
+                    <span>75%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-fill" data-width="75"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos (EDITÁVEL) -->
+    <section id="projects">
+        <h2 class="section-title">📂 Meus Projetos</h2>
+        <div class="projects-grid">
+            <!-- PROJETO 1 -->
+            <div class="project-card">
+                <div class="project-image">🔮</div>
+                <div class="project-info">
+                    <h3>Expansão de Domínio</h3>
+                    <p>Sistema web interativo com animações 3D e gráficos em tempo real.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Three.js</span>
+                        <span class="tag">Node</span>
+                    </div>
+                </div>
+            </div>
+            <!-- PROJETO 2 -->
+            <div class="project-card">
+                <div class="project-image">🌌</div>
+                <div class="project-info">
+                    <h3>Vazio Infinito</h3>
+                    <p>Dashboard analítico com visualização de dados e partículas dinâmicas.</p>
+                    <div class="project-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">D3.js</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+            <!-- PROJETO 3 -->
+            <div class="project-card">
+                <div class="project-image">💜</div>
+                <div class="project-info">
+                    <h3>Hollow Purple API</h3>
+                    <p>API RESTful de alta performance com autenticação e documentação automática.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+            <!-- PROJETO 4 (adicione quantos quiser) -->
+            <div class="project-card">
+                <div class="project-image">👁️</div>
+                <div class="project-info">
+                    <h3>Seis Olhos Tracker</h3>
+                    <p>Aplicativo mobile de monitoramento com geolocalização e notificações.</p>
+                    <div class="project-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Mapbox</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contact">
+        <h2 class="section-title">Contato</h2>
+        <div class="contact-links">
+            <a href="#" class="contact-btn">GitHub</a>
+            <a href="#" class="contact-btn">LinkedIn</a>
+            <a href="#" class="contact-btn">Email</a>
+            <a href="#" class="contact-btn">Currículo</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Satoru Gojo Portfolio · 「天上天下唯我独尊」</p>
+    </footer>
+
+    <script>
+        // === Canvas de Partículas (Mugen - Infinito) ===
+        const canvas = document.getElementById('infinityCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.7 + 0.2;
+                // cores entre roxo e azul
+                const colors = ['#c77dff', '#4cc9f0', '#8b3a9e', '#ffffff', '#b983ff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+                    this.reset();
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                // brilho extra
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function initParticles() {
+            const particleCount = Math.min(Math.floor((canvas.width * canvas.height) / 8000), 140);
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            const maxDist = 130;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < maxDist) {
+                        const opacity = 1 - dist / maxDist;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.strokeStyle = `rgba(199,125,255,${opacity * 0.25})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.update();
+                p.draw();
+            }
+            connectParticles();
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        initParticles();
+        animate();
+
+        // === Animação das barras de habilidades (Intersection Observer) ===
+        const skillFills = document.querySelectorAll('.skill-fill');
+        const skillsSection = document.getElementById('skills');
+
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animar todas as barras
+                    skillFills.forEach(fill => {
+                        const targetWidth = fill.getAttribute('data-width');
+                        fill.style.width = targetWidth + '%';
+                        fill.classList.add('animated');
+                    });
+                    // Parar de observar depois de ativar uma vez
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        if (skillsSection) {
+            skillObserver.observe(skillsSection);
+        }
+
+        // Reiniciar animação se scrollar para cima e descer de novo (opcional)
+        // Pode resetar as barras se quiser re-animar sempre que entrar na view
+        window.addEventListener('scroll', () => {
+            const rect = skillsSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            if (rect.top > windowHeight || rect.bottom < 0) {
+                // Fora da tela: resetar larguras para 0
+                skillFills.forEach(fill => {
+                    fill.style.width = '0';
+                    fill.classList.remove('animated');
+                });
+            }
+        });
+
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
